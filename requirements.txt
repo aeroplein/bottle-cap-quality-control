@@ -1,0 +1,5 @@
+-r final_2026-12-16/requirements.txt
+torch==2.12.1
+torchvision==0.27.1
+matplotlib
+tqdm
