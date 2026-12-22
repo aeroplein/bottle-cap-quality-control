@@ -1,0 +1,13 @@
+# Functional validation
+
+## Standalone CPU acceptance
+
+An empty virtual environment was created by the package installer using standalone Windows Python 3.12.10. Package installation completed and `pip check` reported no broken requirements. A separate delivery copy used the same isolated packages to run the package launcher with `-Cpu`. The health endpoint responded, Streamlit AppTest reported zero exceptions and two selectors, and isolated SQLite journal creation and readback passed. Physical camera, serial connection and actuators were not exercised.
+
+All three operator model modes and the configured SuperSimpleNet defect-type branch loaded and ran on the two included sample images. The conditional linear defect-type branch also loaded and predicted HS on the defective sample. Relative to the original Python 3.11 CUDA baseline, all decisions and predicted types matched. The largest anomaly score difference was 0.000590, and the largest combined surface score difference was 0.000907. The linear type predicted HS in both environments. These are two sample checks, not an accuracy assessment. The defective image was classified acceptable by ResNet18 and Combined OR, and defective by the legacy branch.
+
+The original environment used Python 3.11.15, torch 2.12.1+cu130, torchvision 0.27.1+cu130 and Conda OpenCV 5.0.0. The acceptance environment used standalone Python 3.12.10, CPU torch 2.12.1, torchvision 0.27.1 and pip opencv-python 5.0.0.93. Direct dependency versions otherwise match the earlier recorded environment. Constraints retain the available corresponding transitive versions.
+
+Python audit-hook tracing during sample inference recorded no opens or imported modules from the original repository or Anaconda. It observed the copied configuration, both bundled backbones, all three operational model weights and associated metadata inside the acceptance copy. Module origins pointed to that copy and its isolated virtual environment. Python hooks do not observe every native-library file access. After the CPU-loading adjustment, all four branches reproduced the original GPU baseline exactly apart from timing in the existing CUDA environment. Fresh CUDA installation remains unverified.
+
+The delivery-only SuperSimpleNet loader now maps saved tensors to CPU before loading the unchanged state and transferring the model to the selected device. This resolves CUDA checkpoint loading on CPU. All operational model and backbone SHA-256 hashes were verified against the existing model manifest. The supplied CUDA configuration, model weights, thresholds and preprocessing were preserved. The CPU switch selects a device for the process only.

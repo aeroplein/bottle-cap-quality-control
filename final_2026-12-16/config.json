@@ -1,0 +1,23 @@
+{
+  "data_root": "samples",
+  "split_json": "outputs/local_pilot_split.json",
+  "split_mode": "local_pilot",
+  "category": "bottle_cap",
+  "view": "C1",
+  "checkpoint": "models/legacy/weights.pt",
+  "app_checkpoint": "models/legacy/weights.pt",
+  "defect_type_model": "models/linear/model.npz",
+  "defect_type_backend": "supersimplenet",
+  "defect_type_min_scores": {},
+  "supersimplenet_type_model": "models/types/model.pt",
+  "output_dir": "outputs",
+  "image_size": 256,
+  "batch_size": 2,
+  "epochs": 5,
+  "device": "cuda",
+  "seed": 42,
+  "validation_fraction": 0.1,
+  "normal_false_positive_quantile": 0.99,
+  "warmup_runs": 5,
+  "pixel_metrics": true
+}

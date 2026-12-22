@@ -1,0 +1,40 @@
+[data-testid=stAppViewContainer],.stApp {background:#f5f7f6;color:#172f32;color-scheme:light}
+[data-testid=stHeader] {background:transparent}
+[data-testid=stSidebar] {background:#fff;border-right:1px solid #dfe6e4}
+[data-testid=stSidebar] p, [data-testid=stSidebar] label {color:#263f40!important}
+[data-testid=stSidebar] input:disabled:not([type=radio]) {background:#eef2f1!important;color:#344f50!important;-webkit-text-fill-color:#344f50!important;opacity:1!important}
+[data-testid=stSidebar] input:disabled::placeholder {color:#526865!important;-webkit-text-fill-color:#526865!important;opacity:1!important}
+[data-testid=stSidebar] button[kind="secondary"] {background:#fff!important;border:1px solid #9cb8b4!important;color:#173e3b!important}
+[data-testid=stSidebar] button[kind="secondary"] p {color:#173e3b!important}
+[data-testid=stSidebar] button[kind="primary"] p {color:#fff!important}
+[data-testid=stSidebar] button[kind="primary"]:disabled, [data-testid=stSidebar] button[kind="secondary"]:disabled {background:#eef2f1!important;border-color:#d2dcda!important;color:#586d6a!important}
+[data-testid=stSidebar] button[kind="primary"]:disabled p, [data-testid=stSidebar] button[kind="secondary"]:disabled p {color:#586d6a!important}
+[data-testid=stExpandSidebarButton] {background:#e2eeeb!important;border:1px solid #a7c7c1!important;border-radius:8px!important}
+[data-testid=stExpandSidebarButton] span {color:#075c55!important}
+[data-testid=stExpandSidebarButton]:hover {background:#cde4df!important}
+[data-testid=stMetric] [data-testid=stMetricLabel], [data-testid=stMetric] [data-testid=stMetricValue] {color:#172f32!important}
+[data-testid=stAlert] p {color:#273f3d!important}
+.block-container {max-width:1420px;padding-top:3.8rem}
+.brand {font-weight:850;font-size:21px;letter-spacing:.08em;color:#08736c;margin-bottom:20px}
+.brand small,.eyebrow {font-size:12px;letter-spacing:.14em;color:#527575;font-weight:700}
+h1 {letter-spacing:-.045em;padding:6px 0 28px!important}
+h3 {letter-spacing:-.025em}
+.camera,.empty {width:100%;aspect-ratio:4/3;border-radius:18px;background:#102d32;object-fit:contain}
+.empty {display:grid;place-content:center;text-align:center;gap:14px;color:#adcccb}
+.empty b {font-size:60px;color:#78d8c0}
+.verdict {border-radius:14px;padding:18px 22px;font-size:32px;font-weight:750;line-height:1.2}
+.verdict small {font-size:11px;letter-spacing:.13em}
+.ok {background:#d6f3e7;color:#085b44}
+.defect {background:#ffe1d7;color:#973217}
+[data-testid=stMetric] {background:white;border:1px solid #dfe6e4;border-radius:14px;padding:14px 20px}
+[data-testid=stBaseButton-primary] {background:#066b63;border-color:#066b63;color:white}
+[data-testid=stBaseButton-primary]:hover {background:#094940;border-color:#094940}
+.stApp :is(.st-key-disconnect_header,.st-key-disconnect_sidebar,.st-key-disconnect_timeout) button[kind=secondary] {
+  background:#fff4ef!important;border:1px solid #bd6048!important;color:#882e19!important;min-height:46px
+}
+.stApp :is(.st-key-disconnect_header,.st-key-disconnect_sidebar,.st-key-disconnect_timeout) button[kind=secondary] p {
+  color:#882e19!important;font-weight:650
+}
+.stApp :is(.st-key-disconnect_header,.st-key-disconnect_sidebar,.st-key-disconnect_timeout) button[kind=secondary]:hover {background:#ffe3d7!important}
+[data-testid=stSidebar] .brand {margin-bottom:0}
+.stApp h1 {font-size:clamp(26px,3vw,38px);padding:4px 0 10px!important}

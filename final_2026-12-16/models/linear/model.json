@@ -1,0 +1,180 @@
+{
+  "status": "completed",
+  "scope": "exploratory_repartition_of_previously_inspected_defects",
+  "feature_spec": "wide_resnet50_2_IMAGENET1K_V1_layer2_layer3_patch3_avg2x2_max1x1_v1",
+  "image_size": 256,
+  "seed": 42,
+  "source_split": "C:\\Projeler\\interdisciplinary\\outputs\\local_pilot_split.json",
+  "source_split_sha256": "1e86e63d5a535c13b9afb97128a31adba8b8aae4b7b389cddc6cc7351697ecd1",
+  "split_sha256": "8a7f89125af874588ef46e1b781b8bb7aad3554f9bf88f1b09860ec7d26a17db",
+  "unsupported_types": {
+    "QS": {
+      "images": 1,
+      "objects": 1,
+      "reason": "Need at least 3 physical objects for train/validation/test"
+    }
+  },
+  "class_counts": {
+    "train": {
+      "AK": 39,
+      "HS": 75,
+      "ZW": 43
+    },
+    "validation": {
+      "AK": 13,
+      "HS": 25,
+      "ZW": 15
+    },
+    "test": {
+      "AK": 13,
+      "HS": 25,
+      "ZW": 15
+    }
+  },
+  "sklearn_version": "1.9.0",
+  "torch_version": "2.12.1+cu130",
+  "classifier": "StandardScaler + balanced LogisticRegression(C=0.1, max_iter=2000)",
+  "selection": "Fixed hyperparameters. Fit scaler and classifier on train only.",
+  "limitations": [
+    "Not an independent final test or official benchmark",
+    "QS/other unsupported types may be assigned a known type",
+    "Conditional on an image being defective; anomaly gate evaluated separately"
+  ],
+  "model_sha256": "c175fe0341f77349f6f0edca44deeb9634bdc4a0fce93008c6d92a1cb2391b93",
+  "metrics": {
+    "validation": {
+      "images": 53,
+      "accuracy": 0.9622641509433962,
+      "macro_f1": 0.9630127439267224,
+      "classes": [
+        "AK",
+        "HS",
+        "ZW"
+      ],
+      "confusion_matrix": [
+        [
+          13,
+          0,
+          0
+        ],
+        [
+          1,
+          23,
+          1
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "per_class": {
+        "AK": {
+          "precision": 0.9285714285714286,
+          "recall": 1.0,
+          "f1-score": 0.9629629629629629,
+          "support": 13.0
+        },
+        "HS": {
+          "precision": 1.0,
+          "recall": 0.92,
+          "f1-score": 0.9583333333333334,
+          "support": 25.0
+        },
+        "ZW": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1-score": 0.967741935483871,
+          "support": 15.0
+        },
+        "accuracy": 0.9622641509433962,
+        "macro avg": {
+          "precision": 0.9553571428571429,
+          "recall": 0.9733333333333333,
+          "f1-score": 0.9630127439267224,
+          "support": 53.0
+        },
+        "weighted avg": {
+          "precision": 0.9647911051212937,
+          "recall": 0.9622641509433962,
+          "f1-score": 0.9621317147945267,
+          "support": 53.0
+        }
+      }
+    },
+    "test": {
+      "images": 53,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "classes": [
+        "AK",
+        "HS",
+        "ZW"
+      ],
+      "confusion_matrix": [
+        [
+          13,
+          0,
+          0
+        ],
+        [
+          0,
+          25,
+          0
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "per_class": {
+        "AK": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 13.0
+        },
+        "HS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 25.0
+        },
+        "ZW": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 53.0
+        }
+      }
+    }
+  },
+  "classes": [
+    "AK",
+    "HS",
+    "ZW"
+  ],
+  "feature_dimension": 7680,
+  "preserved_anomaly_artifacts_sha256": {
+    "C:\\Projeler\\interdisciplinary\\evaluate.py": "207f010114b853d2550479cd701f9cf7d0a8de4f4650b449c48b39b1aac95881",
+    "C:\\Projeler\\interdisciplinary\\outputs\\experiments\\epochs_5_10_30_fixed_lr_20261025\\checkpoints\\epoch_030\\training.json": "c86b355cbc399a0cdbc68a1c8b4935040ec77fd431d4bfc1ea46cfbd1cb8b164",
+    "C:\\Projeler\\interdisciplinary\\outputs\\experiments\\epochs_5_10_30_fixed_lr_20261025\\checkpoints\\epoch_030\\weights.pt": "57055ea5a769843a95e2a929c56346010ff788488ce398e27f53539af4bc7d04",
+    "C:\\Projeler\\interdisciplinary\\outputs\\local_pilot_split.json": "1e86e63d5a535c13b9afb97128a31adba8b8aae4b7b389cddc6cc7351697ecd1",
+    "C:\\Projeler\\interdisciplinary\\outputs\\training.json": "cb0a2e9af388d3fafac5607021cbcc944cee10e219762a598557da8e85767326",
+    "C:\\Projeler\\interdisciplinary\\outputs\\weights.pt": "795d24684541bfd483df1d45899d7df7f2ca11105914579c738e2cd1cf531243"
+  }
+}

@@ -1,0 +1,100 @@
+diff --git a/common/visualizer.py b/common/visualizer.py
+index 9682500..6704064 100644
+--- a/common/visualizer.py
++++ b/common/visualizer.py
+@@ -2,8 +2,8 @@ from pathlib import Path
+
+ import cv2
+ import numpy as np
+-from anomalib.data.utils import read_image
+ from matplotlib import pyplot as plt
++from PIL import Image
+
+ from tqdm import tqdm
+
+@@ -26,10 +26,16 @@ class Visualizer:
+         ):
+             anomaly_map = anomaly_map.squeeze()
+             h, w = anomaly_map.shape
+-            image = read_image(image_path, image_size=(h, w))
++            with Image.open(image_path) as source:
++                image = np.array(
++                    source.convert("RGB").resize((w, h), Image.Resampling.BILINEAR)
++                )
+             # if no mask path -> all zeros
+             if mask_path:
+-                gt_mask = read_image(mask_path, image_size=(h, w)).squeeze()
++                with Image.open(mask_path) as source:
++                    gt_mask = np.array(
++                        source.convert("L").resize((w, h), Image.Resampling.NEAREST)
++                    )
+             else:
+                 gt_mask = np.zeros_like(anomaly_map)
+             # images are normed to [0, 1] so we cut off at 0.5
+diff --git a/model/supersimplenet.py b/model/supersimplenet.py
+index 40b71a8..49175e5 100644
+--- a/model/supersimplenet.py
++++ b/model/supersimplenet.py
+@@ -63,9 +63,9 @@ class SuperSimpleNet(nn.Module):
+     def forward(
+         self,
+         images: Tensor,
+-        mask: Tensor = None,
+-        label: Tensor = None,
+-    ) -> Tensor | tuple[Tensor, Tensor]:
++        mask: Tensor | None = None,
++        label: Tensor | None = None,
++    ) -> tuple[Tensor, Tensor] | tuple[Tensor, Tensor, Tensor, Tensor]:
+         # feature extraction, upscaling and neigh. aggregation
+         # [B, F_dim, H, W]
+         features = self.feature_extractor(images)
+@@ -80,28 +80,35 @@ class SuperSimpleNet(nn.Module):
+             cls_feats = features
+
+         if self.training:
++            # Keep the required training inputs explicit for static type checkers.
++            if mask is None or label is None:
++                raise ValueError("Training requires both mask and label.")
++            training_mask: Tensor = mask
++            training_label: Tensor = label
+             # add noise to features
+             if self.config["noise"]:
+                 # also returns adjusted labels and masks
+                 if self.adapt_cls_feat:
+                     # ICPR SuperSimpleNet - add noise to adapted only (since non-adapted are not used)
+-                    _, noised_adapt, mask, label = self.anomaly_generator(
+-                        features=None, adapted=adapted, mask=mask, labels=label
++                    _, noised_adapt, training_mask, training_label = self.anomaly_generator(
++                        features=None, adapted=adapted, mask=training_mask, labels=training_label
+                     )
+                     seg_feats = noised_adapt
+                     cls_feats = noised_adapt
+                 else:
+                     # extension of SuperSimpleNet - add (same) noise to adapted and features
+-                    noised_feat, noised_adapt, mask, label = self.anomaly_generator(
+-                        features=features, adapted=adapted, mask=mask, labels=label
++                    noised_feat, noised_adapt, training_mask, training_label = self.anomaly_generator(
++                        features=features, adapted=adapted, mask=training_mask, labels=training_label
+                     )
++                    if noised_feat is None:
++                        raise RuntimeError("Expected feature tensor in this training branch.")
+                     seg_feats = noised_adapt
+                     cls_feats = noised_feat
+
+             anomaly_map, anomaly_score = self.discriminator(
+                 seg_features=seg_feats, cls_features=cls_feats
+             )
+-            return anomaly_map, anomaly_score, mask, label
++            return anomaly_map, anomaly_score, training_mask, training_label
+         else:
+             anomaly_map, anomaly_score = self.discriminator(
+                 seg_features=seg_feats, cls_features=cls_feats
+@@ -364,7 +371,7 @@ class AnomalyGenerator(nn.Module):
+
+     def forward(
+         self, features: Tensor | None, adapted: Tensor, mask: Tensor, labels: Tensor
+-    ) -> tuple[Tensor, Tensor, Tensor, Tensor]:
++    ) -> tuple[Tensor | None, Tensor, Tensor, Tensor]:
+         b, _, h, w = mask.shape
+
+         # duplicate

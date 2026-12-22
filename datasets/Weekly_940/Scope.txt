@@ -1,0 +1,12 @@
+﻿Beş haftalık ortak kalite senaryosu
+
+Hesaplamalar için Weekly Inspection.csv dosyasını kullanın. Beş haftanın her biri 188 kayıttan oluşur. Referans etiketlerine göre 617 sağlam ve 323 kusurlu kayıt vardır (%34,36). Kusurlu kayıtların 85'i çöküntü (Pit), 145'i çizik (Scratch), 93'ü kirlenmedir (Contamination). Bu dosyanın sütunları ve sayıları ilk hesaplama tablosuyla aynıdır.
+
+Haftalık karşılaştırmayı Excel'de görmek için Model Comparison.csv dosyasını açın. Bu dosyada ayraç noktalı virgüldür. Diğer iki CSV virgülle ayrılmıştır. Tek sütun görünürse Excel'de Veri > Metin/CSV'den menüsünde virgülü seçin.
+Reference_Good ve Reference_Defect senaryo etiketlerini gösterir. Model_Good ve Model_Defect uygulamanın 498 kabul ve 442 ret kararını gösterir. Modelin ret oranı %47,02'dir. 124 sağlam kaydı reddetmiş (False_Reject), 5 kusurlu kaydı kabul etmiştir (Missed_Defect). 323 + 124 − 5 = 442.
+
+image_assignments.csv her kaydın haftasını, kaynağını, dosya adını, referans sınıfını (Class), model kararını (Decision), skorunu, eşiğini ve SHA-256 özetini içerir. RecordID her atama için benzersizdir. RepeatedForScenario değeri 1 olan 10 satır aynı fotoğrafların ek kullanımlarıdır (9 sağlam, 1 çöküntü). Haftalık dağılımı yeniden üretirken bu satırları sayın. Model her fotoğraf için aynı kararı kullanır.
+
+940 simülasyon kaydı 930 farklı fotoğrafa dayanır. Önceden belirlenen dağılımı korumak için ilk senaryoda beş kirlenme fotoğrafı dışarıda bırakılmıştır. Haftalar gerçek üretim tarihlerini temsil etmez. Bu verilerle süreç kararlılığı, bağımsız test başarısı veya fiziksel ayırma doğruluğu doğrulanamaz.
+
+Model SuperSimpleNet, 30. epoch. Skor 0.10846517115831372 veya üzerindeyse karar Defect olur. 181 yerel kaydın tamamı reddedilmiştir. 759 Real-IAD kaydının 261'i reddedilmiştir. Bu hesaplar yalnızca ortak senaryoya aittir. Arşivdeki 940 farklı fotoğraftan oluşan diğer çalışmayla birleştirmeyin.

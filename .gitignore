@@ -1,0 +1,47 @@
+.venv/
+.venv_gpu/
+.tmp/
+model-cache/
+outputs/
+__pycache__/
+*.pyc
+
+# Python caches
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Generated archive
+/interdisciplinary-ders-notu-pdf-paketi.zip
+
+# Personal notes and learning materials
+/sohbet-kaydi.md
+/birlesik-master-prompt-kod-ogrenimi-latex.md
+/birlesik-master-prompt-kod-ogrenimi-latex.txt
+/genel-gorsel-ogrenme-promptu.md
+/interdisciplinary-ders-notu.md
+/ders-notu-ekleri/
+/docs/
+/.codex-attachments/
+
+# Desktop build artifacts
+/desktop/*.exe
+/desktop/*.bak
+
+# Real-IAD sample images (third-party dataset, kept local)
+final_2026-12-16/samples/
+
+# Trained weights are not published
+final_2026-12-16/models/**/*.npz
+final_2026-12-16/models/*.npz

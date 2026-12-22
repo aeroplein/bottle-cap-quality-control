@@ -1,0 +1,6 @@
+{
+  "launcher_healthy": true,
+  "app_test_exit": 0,
+  "stdout": "exceptions 0 selectors 2\njournal OK\nexecutable %USERPROFILE%\\.codex\\visualizations\\2026\\12\\21\\01a298d2-f776-7552-83cf-c34e20aec029\\CapInspection_Acceptance\\.venv\\Scripts\\python.exe base %USERPROFILE%\\AppData\\Local\\Programs\\Python\\Python312 torch %USERPROFILE%\\.codex\\visualizations\\2026\\12\\21\\01a298d2-f776-7552-83cf-c34e20aec029\\CapInspection_Acceptance\\.venv\\Lib\\site-packages\\torch\\__init__.py cv2 %USERPROFILE%\\.codex\\visualizations\\2026\\12\\21\\01a298d2-f776-7552-83cf-c34e20aec029\\CapInspection_Acceptance\\.venv\\Lib\\site-packages\\cv2\\__init__.py source %USERPROFILE%\\.codex\\visualizations\\2026\\12\\21\\01a298d2-f776-7552-83cf-c34e20aec029\\CapInspection_Acceptance\\station_model.py config %USERPROFILE%\\.codex\\visualizations\\2026\\12\\21\\01a298d2-f776-7552-83cf-c34e20aec029\\CapInspection_Acceptance\\config.json TORCH_HOME %USERPROFILE%\\.codex\\visualizations\\2026\\12\\21\\01a298d2-f776-7552-83cf-c34e20aec029\\CapInspection_Acceptance\\model-cache\n",
+  "stderr": "2026-12-21 20:54:53.796 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.\n"
+}

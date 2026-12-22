@@ -1,0 +1,3 @@
+# Git tracking summary
+
+The authorized source files `ramp_region.py`, `arduino/CapSorter/CapSorter.ino` and `arduino/REFERANS_SERVOLAR/REFERANS_SERVOLAR.ino` were staged in the previous step. `experiments/rampa_kapak_kirp.py` was already tracked. Existing application files include local modifications. `official-SuperSimpleNet` is a Git submodule with local modifications in `model/supersimplenet.py` and `common/visualizer.py`. The delivery includes the modified model source used in inference and its license. Submodule changes were not staged. Review and commit decisions remain with the repository owner.

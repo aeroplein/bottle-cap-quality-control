@@ -1,0 +1,23 @@
+{
+  "data_root": "%USERPROFILE%\\Downloads\\bottle_cap\\bottle_cap",
+  "split_json": "outputs/local_pilot_split.json",
+  "split_mode": "local_pilot",
+  "category": "bottle_cap",
+  "view": "C1",
+  "checkpoint": "outputs/weights.pt",
+  "app_checkpoint": "outputs/experiments/epochs_5_10_30_fixed_lr_20261025/checkpoints/epoch_030/weights.pt",
+  "defect_type_model": "outputs/defect_type_classifier/model.npz",
+  "defect_type_backend": "supersimplenet",
+  "defect_type_min_scores": {},
+  "supersimplenet_type_model": "outputs/experiments/supersimplenet_types/20261103_014049_368823/model.pt",
+  "output_dir": "outputs",
+  "image_size": 256,
+  "batch_size": 2,
+  "epochs": 5,
+  "device": "cuda",
+  "seed": 42,
+  "validation_fraction": 0.1,
+  "normal_false_positive_quantile": 0.99,
+  "warmup_runs": 5,
+  "pixel_metrics": true
+}

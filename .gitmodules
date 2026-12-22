@@ -1,0 +1,3 @@
+[submodule "official-SuperSimpleNet"]
+	path = official-SuperSimpleNet
+	url = https://github.com/blaz-r/SuperSimpleNet.git

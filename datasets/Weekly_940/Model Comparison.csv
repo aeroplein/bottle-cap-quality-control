@@ -1,0 +1,7 @@
+Week;Inspected;Reference_Good;Reference_Defect;Model_Good;Model_Defect;False_Reject;Missed_Defect
+1;188;115;73;93;95;24;2
+2;188;131;57;106;82;25;0
+3;188;120;68;99;89;23;2
+4;188;127;61;98;90;29;0
+5;188;124;64;102;86;23;1
+Total;940;617;323;498;442;124;5

@@ -1,0 +1,36 @@
+﻿original_path,delivery_path,role_and_evidence,usage,git_status,verification
+C:\Projeler\interdisciplinary\operator_panel.py,operator_panel.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied; interface exercised
+C:\Projeler\interdisciplinary\station.css,station.css,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\dashboard.css,dashboard.css,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\station.py,station.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\station_model.py,station_model.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\ramp_region.py,ramp_region.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\inspection.py,inspection.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\live_inspection.py,live_inspection.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\panel_server.py,panel_server.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\app.py,app.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\model_evaluation.py,model_evaluation.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\prototype.py,prototype.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\defect_types.py,defect_types.py,"runtime source or supporting resource, static inspection",conditional,see git summary,copied
+C:\Projeler\interdisciplinary\supersimplenet_types.py,supersimplenet_types.py,"runtime source or supporting resource, static inspection",conditional,see git summary,copied
+C:\Projeler\interdisciplinary\experiments\rampa_kapak_kirp.py,experiments/rampa_kapak_kirp.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\arduino\CapSorter\CapSorter.ino,arduino/CapSorter/CapSorter.ino,"supporting firmware, license or sample",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\arduino\REFERANS_SERVOLAR\REFERANS_SERVOLAR.ino,arduino/REFERANS_SERVOLAR/REFERANS_SERVOLAR.ino,"supporting firmware, license or sample",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\official-SuperSimpleNet\LICENSE,official-SuperSimpleNet/LICENSE,"supporting firmware, license or sample",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\official-SuperSimpleNet\model\supersimplenet.py,official-SuperSimpleNet/model/supersimplenet.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\official-SuperSimpleNet\model\feature_extractor.py,official-SuperSimpleNet/model/feature_extractor.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\official-SuperSimpleNet\common\loss.py,official-SuperSimpleNet/common/loss.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\official-SuperSimpleNet\common\perlin_noise.py,official-SuperSimpleNet/common/perlin_noise.py,"runtime source or supporting resource, static inspection",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\outputs\station_resnet_v1.npz,models/station_resnet_v1.npz,"model artifact, load observed",default or shared,see git summary,model load observed
+C:\Projeler\interdisciplinary\outputs\experiments\rampa_epoch_karsilastirmasi_20261211\epoch_10\weights.pt,models/combined/weights.pt,"model artifact, load observed",conditional,see git summary,model load observed
+C:\Projeler\interdisciplinary\outputs\experiments\rampa_epoch_karsilastirmasi_20261211\epoch_10\training.json,models/combined/training.json,"model artifact, load observed",conditional,see git summary,model load observed
+C:\Projeler\interdisciplinary\outputs\experiments\epochs_5_10_30_fixed_lr_20261025\checkpoints\epoch_030\weights.pt,models/legacy/weights.pt,"model artifact, load observed",conditional,see git summary,model load observed
+C:\Projeler\interdisciplinary\outputs\experiments\epochs_5_10_30_fixed_lr_20261025\checkpoints\epoch_030\training.json,models/legacy/training.json,"model artifact, load observed",conditional,see git summary,model load observed
+C:\Projeler\interdisciplinary\outputs\experiments\supersimplenet_types\20261103_014049_368823\model.pt,models/types/model.pt,"model artifact, load observed",conditional,see git summary,model load observed
+C:\Projeler\interdisciplinary\outputs\experiments\supersimplenet_types\20261103_014049_368823\model.json,models/types/model.json,"model artifact, load observed",conditional,see git summary,model load observed
+C:\Projeler\interdisciplinary\outputs\defect_type_classifier\model.npz,models/linear/model.npz,"model artifact, load observed",conditional,see git summary,model load observed
+C:\Projeler\interdisciplinary\outputs\defect_type_classifier\model.json,models/linear/model.json,"model artifact, load observed",conditional,see git summary,model load observed
+C:\Projeler\interdisciplinary\model-cache\hub\checkpoints\resnet18-f37072fd.pth,model-cache/hub/checkpoints/resnet18-f37072fd.pth,"model artifact, load observed",default or shared,see git summary,model load observed
+C:\Projeler\interdisciplinary\model-cache\hub\checkpoints\wide_resnet50_2-95faca4d.pth,model-cache/hub/checkpoints/wide_resnet50_2-95faca4d.pth,"model artifact, load observed",default or shared,see git summary,model load observed
+C:\Projeler\interdisciplinary\datasets\Weekly_940\Week_5\Real-IAD\Good\bottle_cap_0081_OK_C1_20230925170911.jpg,samples/bottle_cap_0081_OK_C1_20230925170911.jpg,"supporting firmware, license or sample",default or shared,see git summary,copied
+C:\Projeler\interdisciplinary\datasets\Weekly_940\Week_5\Real-IAD\Scratch\bottle_cap_0125_NG_HS_C1_20230926102024.jpg,samples/bottle_cap_0125_NG_HS_C1_20230926102024.jpg,"supporting firmware, license or sample",default or shared,see git summary,copied

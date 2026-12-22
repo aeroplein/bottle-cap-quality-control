@@ -1,0 +1,134 @@
+{
+  "root": "%USERPROFILE%\\.codex\\visualizations\\2026\\12\\21\\01a298d2-f776-7552-83cf-c34e20aec029\\CapInspection_Acceptance",
+  "samples": [
+    "%USERPROFILE%\\.codex\\visualizations\\2026\\12\\21\\01a298d2-f776-7552-83cf-c34e20aec029\\CapInspection_Acceptance\\samples\\bottle_cap_0081_OK_C1_20230925170911.jpg",
+    "%USERPROFILE%\\.codex\\visualizations\\2026\\12\\21\\01a298d2-f776-7552-83cf-c34e20aec029\\CapInspection_Acceptance\\samples\\bottle_cap_0125_NG_HS_C1_20230926102024.jpg"
+  ],
+  "results": {
+    "ResNet18": {
+      "loaded": true,
+      "version": "ramp-v1-d6735d0ba8d9bab8",
+      "predictions": [
+        {
+          "score": 0.04348622939673955,
+          "threshold": 0.5,
+          "edge": 0,
+          "crop_box": [
+            192,
+            119,
+            858,
+            853
+          ],
+          "crop_method": "rounded",
+          "rim_score": 0.861,
+          "decision": "ok"
+        },
+        {
+          "score": 0.07300077656050058,
+          "threshold": 0.5,
+          "edge": 0,
+          "crop_box": [
+            192,
+            102,
+            858,
+            836
+          ],
+          "crop_method": "rounded",
+          "rim_score": 0.837,
+          "decision": "ok"
+        }
+      ]
+    },
+    "Combined OR": {
+      "loaded": true,
+      "version": "ramp-v1-d6735d0ba8d9bab8-b5af2c28a927333d",
+      "predictions": [
+        {
+          "score": 0.04348622939673955,
+          "threshold": 0.8502403497695923,
+          "edge": 0,
+          "crop_box": [
+            192,
+            119,
+            858,
+            853
+          ],
+          "crop_method": "rounded",
+          "rim_score": 0.861,
+          "surface": 0.6762213706970215,
+          "surface_threshold": 1.2229257440567016,
+          "decision": "ok"
+        },
+        {
+          "score": 0.07300077656050058,
+          "threshold": 0.8502403497695923,
+          "edge": 0,
+          "crop_box": [
+            192,
+            102,
+            858,
+            836
+          ],
+          "crop_method": "rounded",
+          "rim_score": 0.837,
+          "surface": 0.37566524744033813,
+          "surface_threshold": 1.2229257440567016,
+          "decision": "ok"
+        }
+      ]
+    },
+    "SuperSimpleNet": {
+      "loaded": true,
+      "version": "ramp-v1-57055ea5a769843a",
+      "predictions": [
+        {
+          "decision": "ok",
+          "score": 0.07166896760463715,
+          "threshold": 0.10846517115831372
+        },
+        {
+          "decision": "defect",
+          "score": 0.6567661166191101,
+          "threshold": 0.10846517115831372
+        }
+      ]
+    },
+    "defect_type": {
+      "loaded": true,
+      "predictions": [
+        {
+          "status": "predicted",
+          "model_kind": "supersimplenet_multiclass_v1",
+          "predicted_type": "HS",
+          "class_scores": {
+            "AK": 0.009553969837725163,
+            "HS": 0.9677847027778625,
+            "ZW": 0.022661319002509117
+          },
+          "unsupported_types": [
+            "QS"
+          ],
+          "scope": "exploratory_known_defect_types",
+          "score_note": "Softmax scores are not calibrated confidence; no unknown-class rejection",
+          "total_ms": 620.8484999951907
+        },
+        {
+          "status": "predicted",
+          "model_kind": "supersimplenet_multiclass_v1",
+          "predicted_type": "HS",
+          "class_scores": {
+            "AK": 4.491987419896759e-05,
+            "HS": 0.9999040365219116,
+            "ZW": 5.09713172505144e-05
+          },
+          "unsupported_types": [
+            "QS"
+          ],
+          "scope": "exploratory_known_defect_types",
+          "score_note": "Softmax scores are not calibrated confidence; no unknown-class rejection",
+          "total_ms": 610.4863000218756
+        }
+      ]
+    }
+  }
+}
