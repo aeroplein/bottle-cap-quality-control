@@ -10,17 +10,29 @@ from datetime import datetime
 from threading import Event, Thread, RLock
 from time import monotonic
 from uuid import uuid4
-from inspection import CONFIG, PROJECT, LIVE_CAMERA_PAUSE
+from inspection import PROJECT, LIVE_CAMERA_PAUSE, DEFECT_LABELS, NO_DEFECT
 from live_inspection import CameraFeed, preview_server
-from station_model import Pilot
+from station_model import Pilot, heat_overlay
 from ramp_region import rounded_region
 
 ACCEPT_RELEASE_DELAY_S = 0.25
 MIN_CAPTURE_SHARPNESS = 100.0
+# rounded_region accepts rims from 0.35 up, which also lets a hand through.
+MIN_CAPTURE_RIM = 0.5
+# White caps on the white ramp have a weak rim (0.37-0.43 seen), so they keep the lower limit.
+PALE_SATURATION = 60
 _y, _x = np.ogrid[-79.5:80:1, -79.5:80:1]
 _radius = np.hypot(_x, _y) / 80
 # The detected crop has a margin around the cap. Measure near its rim.
 CAP_RIM = (0.75 <= _radius) & (_radius <= 0.94)
+
+
+def weak_rim(crop, score):
+    """True for a coloured region whose rim is too faint to be a cap, such as a hand."""
+    if score >= MIN_CAPTURE_RIM:
+        return False
+    saturation = np.asarray(crop.convert('RGB').resize((160, 160)).convert('HSV'))[48:112, 48:112, 1]
+    return bool(np.median(saturation) >= PALE_SATURATION)
 
 
 def now():
@@ -86,6 +98,10 @@ class Journal:
 
 
 def export(rows):
+    def named(r):
+        kind = NO_DEFECT if r.get('decision') == 'ok' else r.get('defect_type')
+        return {**r, 'defect_type': DEFECT_LABELS.get(kind, kind)} if kind else r
+    rows = [named(r) for r in rows]
     buf = io.StringIO()
     writer = csv.DictWriter(buf,fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
     writer.writeheader()
@@ -124,8 +140,6 @@ class Station:
         self.session = ''
         self.experiment = False
         self.action = None
-        self.type_classifier = None
-        self.type_config = None
         self.accept_release_delay_ms = round(ACCEPT_RELEASE_DELAY_S * 1000)
 
     @property
@@ -337,6 +351,9 @@ class Station:
                     region = rounded_region(frame)
                     if not region or region[2]:
                         continue
+                    if weak_rim(frame.crop(region[0]), region[1]):
+                        row['weak_rim_frames'] = row.get('weak_rim_frames', 0) + 1
+                        continue
                     import cv2
                     patch = np.asarray(frame.crop(region[0]).convert('L').resize((160,160)))
                     sharpness = float(cv2.Laplacian(patch, cv2.CV_32F)[CAP_RIM].var())
@@ -396,6 +413,7 @@ class Station:
                     row['servo2_target'] = self.read_target(link, command)
                 if not self.experiment and row['decision'] == 'defect':
                     row['defect_type_status'] = 'pending'
+                self.save_heatmap(row, image)
                 self.log.save(row)
                 self.last_decision = row.copy()
                 if self.experiment:
@@ -413,20 +431,24 @@ class Station:
                     self.last_decision = self.last
                 raise
 
-    def classify_type(self, image):
+    def save_heatmap(self, row, image):
+        """Display only: a failure here must not stop an already sent decision."""
         try:
-            from defect_types import classifier_path, load_type_classifier, predict_defect_type
+            heat = self.engine.display_heat(image) if hasattr(self.engine, 'display_heat') else None
+            if not isinstance(heat, tuple):
+                return
+            name = row['pass_id']+'_heat.png'
+            heat_overlay(image, *heat).save(self.log.root/name)
+            row['heatmap'] = name
+        except Exception:
+            logging.getLogger(__name__).exception('Heatmap could not be saved')
 
-            if self.type_config is None:
-                self.type_config = json.loads(CONFIG.read_text(encoding='utf-8'))
-            if self.type_classifier is None:
-                self.type_classifier = load_type_classifier(
-                    classifier_path(self.type_config), self.type_config)
-            result = predict_defect_type(image, 'anomalous', self.type_config, self.type_classifier)
-            if result['status'] == 'predicted':
-                return dict(defect_type_status='predicted', defect_type=result['predicted_type'],
-                            defect_type_ms=result.get('total_ms'))
-            return dict(defect_type_status=result['status'])
+    def classify_type(self, image):
+        start = monotonic()
+        try:
+            kind = self.engine.defect_type(image)
+            return dict(defect_type_status='predicted', defect_type=kind, defect_type_model='local-20261225',
+                        defect_type_ms=round((monotonic()-start)*1000, 1))
         except Exception:
             logging.getLogger(__name__).exception('Defect type prediction failed')
             return dict(defect_type_status='unavailable')

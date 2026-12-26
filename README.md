@@ -150,6 +150,24 @@ If there is a jam, a wrong outlet or an unexpected servo movement: stop feeding,
 
 ## Results
 
+## Current station model (26 December 2026)
+
+The results below this section up to *Live timing* describe the earlier pilot. The station now decides PASS/FAIL with a ResNet18 classifier on a grayscale, background-filled cap crop, refitted with 148 labelled ramp frames and combined with a contamination check. SuperSimpleNet no longer decides on the station. The defect type is named by a separate local pixel model after a FAIL.
+
+On 25 December it returned 243 live decisions; 208 passes remained after excluding frames where the cap was mainly touched, hidden or blurred. It rejected 92 of 123 defective passes (74.8%) and none of the 85 intact passes. The same caps passed more than once, the labels were checked with the model decision visible, and the physical outlet was not measured.
+
+| Model, run on the same 208 frames | Defective rejected (of 123) | Intact rejected (of 85) |
+|---|---:|---:|
+| SuperSimpleNet (public data) | 123 | 85 |
+| First ResNet18 | 105 | 50 |
+| Combined OR | 113 | 64 |
+| ResNet18, background filled | 103 | 20 |
+| ResNet18, grayscale + contamination check | 96 | 1 |
+| Updated model (decided live) | 92 | 0 |
+
+The scripts and labels are in `experiments/`; the trained weights and images are not published.
+
+
 ### Public test set (Real-IAD C1, 362 images)
 
 | Recall | Specificity | Precision | Image AUROC | Pixel AUROC |

@@ -7,8 +7,8 @@ from time import monotonic
 import streamlit as st
 from serial.tools.list_ports import comports
 from station import Station, metrics, export
-from station_model import MODELS
-from inspection import LIVE_PREVIEW_PORT
+from station_model import DETECTION_MODELS, TYPE_MODEL
+from inspection import LIVE_PREVIEW_PORT, DEFECT_LABELS, NO_DEFECT
 
 st.set_page_config(page_title="Cap inspection",layout="wide",page_icon="◉")
 st.html(Path(__file__).with_name('station.css'))
@@ -69,9 +69,11 @@ with st.sidebar:
         if not ports:
             st.info('No serial ports found. Connect the Arduino and select Refresh ports.')
     with st.expander('Advanced settings'):
-        model=st.selectbox("Inspection model",MODELS,disabled=locked)
-        if model==MODELS[2]:
-            st.warning('This legacy model rejected every pilot image.')
+        model=st.selectbox('Defect detection model',DETECTION_MODELS,disabled=locked,
+                           format_func=lambda m: m if m==DETECTION_MODELS[0] else m+' (comparison)',
+                           help='Decides PASS or FAIL.')
+        st.selectbox('Defect type model',[TYPE_MODEL],disabled=True,
+                     help='A separate model. Names the defect after a FAIL and does not change the decision.')
         index=st.number_input('Camera index',0,99,1,disabled=active)
         seconds=st.number_input('Capture timeout (s)',1,120,5,disabled=locked)
         st.session_state.setdefault('accept_release_delay_ms', s.accept_release_delay_ms)
@@ -135,7 +137,7 @@ def arm():
     if choice=='New cap':
         key=st.text_input('ID marked on cap',placeholder='K001').strip().upper()
         truth=st.radio('Ground truth',['ok','defect'],format_func=labels.get,index=None,horizontal=True)
-        kind=st.multiselect('Defect type',['Dent','Stain','Scratch','Other','Uncertain']) if truth=='defect' else []
+        kind=st.multiselect('Defect type',[*DEFECT_LABELS.values(),'Other','Uncertain']) if truth=='defect' else []
         kind=', '.join(kind)
         if not re.fullmatch(r'[A-Z0-9][A-Z0-9_.-]{0,47}',key) or not truth or (truth=='defect' and not kind):
             st.caption('Use letters A–Z, digits, periods, underscores or hyphens. Select the label before the pass.')
@@ -200,9 +202,12 @@ def monitor():
     if r.get('decision'):
         verdict = 'FAIL' if r['decision'] == 'defect' else 'PASS'
         detail = ''
-        if r.get('defect_type_status'):
-            detail = '<br><small>PREDICTED DEFECT TYPE</small><br>' + escape(predicted_type_label(r))
-        st.html('<div class="verdict '+r['decision']+'"><small>LAST COMPLETED MODEL DECISION</small><br>'+ 
+        if verdict == 'PASS':
+            detail = f'<span class="verdict-type">{NO_DEFECT}</span>'
+        elif r.get('defect_type_status'):
+            detail = ('<br><small>PREDICTED DEFECT TYPE</small>'
+                      '<span class="verdict-type">' + escape(predicted_type_label(r)) + '</span>')
+        st.html('<div class="verdict '+r['decision']+'"><small>INSPECTION RESULT</small><br>'+ 
                 verdict+detail+'</div>')
         st.caption(f"Inspection {r.get('pass_id', '—')}  ·  Triggered {r.get('triggered_at', '—')}  ·  {r.get('decision_ms',0):.0f} ms")
         if 'servo2_target' in r:
@@ -213,19 +218,25 @@ def monitor():
             st.write(f"Score {r['score']:.4f}  /  Threshold {r['threshold']:.4f}  ·  Command {r.get('sent','not sent')}")
             if 'surface' in r:
                 st.write(f"Surface {r['surface']:.4f}  /  Threshold {r['surface_threshold']:.4f}")
+            if 'stain' in r:
+                st.write(f"Surface contamination check {r['stain']:.4f}  /  Threshold {r['stain_threshold']:.4f}")
+                if r['decision']=='defect' and r['score']<r['threshold']:
+                    st.caption('This FAIL came from the surface contamination check. Either value above its threshold is enough.')
         if r.get('crop_method')=='pilot':
             st.warning('Rim unclear. Used the default crop. Check the decision frame.')
     elif s.last.get('state')=='timeout' and not active:
         st.warning('Pass canceled. Reset the ramp before reconnecting.')
 
 def predicted_type_label(row):
+    if row.get('decision') == 'ok':
+        return NO_DEFECT
     if row.get('defect_type_status') == 'pending':
         return 'Pending…'
     kind = row.get('defect_type')
     if kind == 'unknown':
         return 'Unknown'
     if kind:
-        return {'AK': 'Surface dent', 'HS': 'Scratch', 'ZW': 'Surface contamination'}.get(kind, kind)
+        return DEFECT_LABELS.get(kind, kind)
     return 'Unavailable' if row.get('defect_type_status') else '—'
 
 
@@ -241,7 +252,7 @@ def history():
     if rows:
         st.dataframe([{'Time':r['triggered_at'][11:19],'Cap':r.get('cap_id','—'),'Pass':r.get('repeat'),
                        'Attempt':r.get('attempt'),'Label':labels.get(r.get('truth'),'—'),
-                       'Decision':labels.get(r.get('decision'),r['state']),'Outcome':labels.get(r.get('observed'),'—'),
+                       'Decision':{'ok':'PASS','defect':'FAIL'}.get(r.get('decision'),r['state']),'Outcome':labels.get(r.get('observed'),'—'),
                        'Predicted defect type':predicted_type_label(r),
                        'Time (ms)':r.get('decision_ms',r.get('capture_ms'))} for r in rows[-6:][::-1]],
                      hide_index=True,width='stretch')
@@ -257,6 +268,11 @@ def station_indicators():
                                 [states[state],camera,arduino,sensor]):
         col.markdown(f'<div class="status-card"><span>{escape(name)}</span><strong>{escape(value)}</strong></div>', unsafe_allow_html=True)
 
+def model_cards():
+    for col, name, value in zip(st.columns(2), ['Defect detection model · decides PASS / FAIL','Defect type model · names the defect'],
+                                [s.model if active else model,TYPE_MODEL]):
+        col.markdown(f'<div class="status-card"><span>{escape(name)}</span><strong>{escape(value)}</strong></div>', unsafe_allow_html=True)
+
 @st.fragment(run_every=1)
 def decision_frame():
     r = s.last_decision
@@ -266,6 +282,23 @@ def decision_frame():
         st.image(str(path), caption=f"Inspection {r.get('pass_id', '—')} · {r.get('triggered_at', '—')}")
     else:
         st.caption('A frame will appear after an inspection completes.')
+        return
+    heat = s.log.root / r['heatmap'] if r.get('heatmap') else None
+    if heat and heat.is_file():
+        st.subheader('Defect heatmap')
+        source = 'Defect type model' if 'stain' in r else 'Surface model only'
+        st.image(str(heat), caption=source+'. Yellow to red: stronger response. '
+                 'Only the area inside the white outline is scored.')
+        if 'stain' in r:
+            st.caption('Shows where the type model sees the defect. PASS or FAIL comes from the detection model.')
+        elif 'surface' not in r:
+            st.caption('For viewing only: in ResNet18 mode this map does not affect the decision.')
+        elif r['surface'] < r['surface_threshold']:
+            st.caption('The surface score is below its threshold for this frame.')
+            if r['decision'] == 'defect':
+                st.caption('This FAIL came from ResNet18, which does not locate the defect.')
+    else:
+        st.caption('PASS: no defect map is drawn.' if r['decision']=='ok' and 'stain' in r else 'No heatmap for this frame.')
 
 @st.fragment(run_every=1)
 def watch_state():
@@ -284,12 +317,13 @@ if page=='Station':
             disconnect_button('disconnect_header')
         with heading:
             status = 'Camera preview' if s.port=='PREVIEW' else f'{s.port} · {"Experiment" if s.experiment else "Automatic"}'
-            st.html('<div class="eyebrow">'+escape(status)+' &nbsp; / &nbsp; '+escape(s.model)+'</div>')
+            st.html('<div class="eyebrow">'+escape(status)+'</div>')
             st.title('Cap inspection')
     else:
-        st.html('<div class="eyebrow">QUALITY CONTROL &nbsp; / &nbsp; '+escape(model)+'</div>')
+        st.html('<div class="eyebrow">QUALITY CONTROL</div>')
         st.title('Cap inspection')
     station_indicators()
+    model_cards()
     left,right=st.columns([1.55,1],gap='large')
     with left:
         st.subheader('Live camera')

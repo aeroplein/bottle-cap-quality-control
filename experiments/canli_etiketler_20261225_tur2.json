@@ -1,0 +1,1515 @@
+{
+ "note": "Live passes, round 2, 2026-12-25 22:15-22:41, same model version as round 1. Proposed by eye (Claude), checked by Pelin on 2026-12-26 without changes. null = excluded from the counts.",
+ "frames": [
+  {
+   "n": 93,
+   "pass_id": "65b080a0e8314f3b89790204114dca9f",
+   "triggered_at": "2026-12-25T22:15:46.780+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 94,
+   "pass_id": "f02232542f654de1ab8cf066496c8344",
+   "triggered_at": "2026-12-25T22:15:54.637+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 95,
+   "pass_id": "0722bfcec7764c2cab1801c4eea28943",
+   "triggered_at": "2026-12-25T22:15:59.598+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 96,
+   "pass_id": "220998d1697c467cba1e0d1281dd2f2e",
+   "triggered_at": "2026-12-25T22:16:06.020+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 97,
+   "pass_id": "7cff677d17224e78b487ef15fe9aab4f",
+   "triggered_at": "2026-12-25T22:16:12.883+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 98,
+   "pass_id": "3fa9f47ce7384391b1d9e4a1568a7962",
+   "triggered_at": "2026-12-25T22:16:18.302+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 99,
+   "pass_id": "4158da67ba7943f78912b79ce2b404f4",
+   "triggered_at": "2026-12-25T22:16:25.116+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 100,
+   "pass_id": "2ee006aeffa44c559b2ce1a7ffa7a50f",
+   "triggered_at": "2026-12-25T22:16:31.932+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 101,
+   "pass_id": "fbae9338afa34fa1994a164e23b02d73",
+   "triggered_at": "2026-12-25T22:18:13.170+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "defect",
+   "model_type": "unknown",
+   "result": "excluded"
+  },
+  {
+   "n": 102,
+   "pass_id": "29bec479c6d9447e92fc092ebdd9ed0b",
+   "triggered_at": "2026-12-25T22:19:25.496+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 103,
+   "pass_id": "865646f5cf164ee5bfbb0e0733c83706",
+   "triggered_at": "2026-12-25T22:19:32.189+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 104,
+   "pass_id": "4f348fab805b4fafa1d5788e36e6a34d",
+   "triggered_at": "2026-12-25T22:19:37.849+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 105,
+   "pass_id": "b8acf99746b44391ad0e5ba4d7d0b7eb",
+   "triggered_at": "2026-12-25T22:19:42.679+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 106,
+   "pass_id": "ba93de1ed2244d5fb26b85ddea9ffb3b",
+   "triggered_at": "2026-12-25T22:19:47.153+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 107,
+   "pass_id": "e90a732782ef4e56ac9ddc83a054f858",
+   "triggered_at": "2026-12-25T22:19:51.889+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 108,
+   "pass_id": "4ec9d6236c154bd99da3dc6fcb5528d7",
+   "triggered_at": "2026-12-25T22:19:57.450+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 109,
+   "pass_id": "cf789250ed8849b1866f0b1ec731d141",
+   "triggered_at": "2026-12-25T22:20:02.670+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 110,
+   "pass_id": "7e1a56c9588a4a3a92a98e1f83820317",
+   "triggered_at": "2026-12-25T22:20:12.324+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "ok",
+   "model_type": null,
+   "result": "excluded"
+  },
+  {
+   "n": 111,
+   "pass_id": "778330a833c34fbe8e0022f67e91a8da",
+   "triggered_at": "2026-12-25T22:20:28.346+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 112,
+   "pass_id": "19e6ad8f2f9f4b8a8f1a89d313137fcb",
+   "triggered_at": "2026-12-25T22:20:34.694+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 113,
+   "pass_id": "e7024038ea644eca8c8f24d73dc04bcb",
+   "triggered_at": "2026-12-25T22:20:44.777+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 114,
+   "pass_id": "0c4b9e506f0645f9b806435d7d5a57ab",
+   "triggered_at": "2026-12-25T22:20:50.266+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 115,
+   "pass_id": "e206838fd71945f9b86ca323b85bab26",
+   "triggered_at": "2026-12-25T22:21:05.136+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "defect",
+   "model_type": "unknown",
+   "result": "excluded"
+  },
+  {
+   "n": 116,
+   "pass_id": "63eb279acb2b48b9b94f722daa528b30",
+   "triggered_at": "2026-12-25T22:21:50.887+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "ok",
+   "model_type": null,
+   "result": "excluded"
+  },
+  {
+   "n": 117,
+   "pass_id": "88b5a9bc82a647478c7da9dbc0ffd4d7",
+   "triggered_at": "2026-12-25T22:22:01.201+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 118,
+   "pass_id": "236d3b51e6074fe8a56141d706525cba",
+   "triggered_at": "2026-12-25T22:22:09.054+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 119,
+   "pass_id": "52f075aa9fa647e9a46ae20ed277ef67",
+   "triggered_at": "2026-12-25T22:22:26.220+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 120,
+   "pass_id": "6353b32425bd4425a4cc272a6337a5d2",
+   "triggered_at": "2026-12-25T22:22:31.175+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 121,
+   "pass_id": "d84f404f8ebc4b46afe637553201ceeb",
+   "triggered_at": "2026-12-25T22:22:41.917+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 122,
+   "pass_id": "a3644ed342ba44a6aebf26acfcbfc1e4",
+   "triggered_at": "2026-12-25T22:22:47.323+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 123,
+   "pass_id": "7506252938f9414f9174c5137a3f3b9f",
+   "triggered_at": "2026-12-25T22:22:55.502+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 124,
+   "pass_id": "b2d6d7e2ea8c4d79a8d9ec8b0be6de66",
+   "triggered_at": "2026-12-25T22:23:01.227+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 125,
+   "pass_id": "769c5988cedd449c891fd5db601cac1c",
+   "triggered_at": "2026-12-25T22:23:06.818+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 126,
+   "pass_id": "da5e8c8cfbbc4ac783bbf11a76dba049",
+   "triggered_at": "2026-12-25T22:23:13.301+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 127,
+   "pass_id": "bd92b4ef1c494c9c9768d9b570a4ae92",
+   "triggered_at": "2026-12-25T22:23:17.867+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 128,
+   "pass_id": "db00bf1f0b954f809f8a3b302a70a726",
+   "triggered_at": "2026-12-25T22:23:23.018+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 129,
+   "pass_id": "3ab503584e72447f94874d5db652ffaa",
+   "triggered_at": "2026-12-25T22:23:27.375+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 130,
+   "pass_id": "f558fc5633034b89a16a5d19655ce98f",
+   "triggered_at": "2026-12-25T22:23:32.336+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "ok",
+   "model_type": null,
+   "result": "excluded"
+  },
+  {
+   "n": 131,
+   "pass_id": "fcb4e210eb07421f8312d0cf3a97252e",
+   "triggered_at": "2026-12-25T22:23:38.342+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 132,
+   "pass_id": "fe577f36be9a44e488c286bffc933776",
+   "triggered_at": "2026-12-25T22:23:43.711+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 133,
+   "pass_id": "fbad191ee22948e18961433d61521d2d",
+   "triggered_at": "2026-12-25T22:23:49.117+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "excluded"
+  },
+  {
+   "n": 134,
+   "pass_id": "cecb57254be8482092ea95326120cc41",
+   "triggered_at": "2026-12-25T22:24:27.625+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 135,
+   "pass_id": "34187980a67f48eea617f67b62534640",
+   "triggered_at": "2026-12-25T22:25:22.628+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 136,
+   "pass_id": "884ff6fa8eb149ad86b68c127e3c74a2",
+   "triggered_at": "2026-12-25T22:25:28.327+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 137,
+   "pass_id": "9eb61233b83a4d9d9f2f9c14e185340c",
+   "triggered_at": "2026-12-25T22:25:34.221+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 138,
+   "pass_id": "3113c37fb4524849a25fd81b9fddadbc",
+   "triggered_at": "2026-12-25T22:25:39.817+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 139,
+   "pass_id": "8ca7fd03dfe7463c97f01a8d49832b80",
+   "triggered_at": "2026-12-25T22:25:45.489+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 140,
+   "pass_id": "d08ec112a8b24ba58df9ac20c0b01f14",
+   "triggered_at": "2026-12-25T22:25:49.988+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 141,
+   "pass_id": "70dc6d3790754baea510a52b907980d9",
+   "triggered_at": "2026-12-25T22:25:55.114+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 142,
+   "pass_id": "094564bcf66f4f29ba4e9f000ab8eed6",
+   "triggered_at": "2026-12-25T22:25:59.900+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 143,
+   "pass_id": "5a52287d720e415b8b8df8f41372433a",
+   "triggered_at": "2026-12-25T22:26:04.431+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 144,
+   "pass_id": "3662851f98cb4834a5314c9aff0ce3dc",
+   "triggered_at": "2026-12-25T22:26:14.852+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "excluded"
+  },
+  {
+   "n": 145,
+   "pass_id": "cecb2b37cf554157b10d1af5737b57e7",
+   "triggered_at": "2026-12-25T22:26:22.058+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "excluded"
+  },
+  {
+   "n": 146,
+   "pass_id": "003813d8846845baa20403717fd1edc1",
+   "triggered_at": "2026-12-25T22:26:48.334+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 147,
+   "pass_id": "00027b1898184b18bfd9646da5c9d01f",
+   "triggered_at": "2026-12-25T22:26:55.789+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 148,
+   "pass_id": "ff63c53f44ed4f7b875196d53a79b91e",
+   "triggered_at": "2026-12-25T22:27:03.720+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "excluded"
+  },
+  {
+   "n": 149,
+   "pass_id": "c1c0e67aa7624d8196d61b8d7bcfdfa8",
+   "triggered_at": "2026-12-25T22:27:08.960+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 150,
+   "pass_id": "97e707f848fc4d89bb82eaa331543ead",
+   "triggered_at": "2026-12-25T22:27:13.626+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 151,
+   "pass_id": "78da1f500f26428d96577a718c71c585",
+   "triggered_at": "2026-12-25T22:27:18.481+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "ok",
+   "model_type": null,
+   "result": "excluded"
+  },
+  {
+   "n": 152,
+   "pass_id": "429b43533b624385ac8f948246175dc7",
+   "triggered_at": "2026-12-25T22:27:24.957+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 153,
+   "pass_id": "a4ba9d5c54844cc4bc6738a5b8bee318",
+   "triggered_at": "2026-12-25T22:27:30.607+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 154,
+   "pass_id": "9021a8e136e04f22bc22f14781afeae9",
+   "triggered_at": "2026-12-25T22:27:36.576+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 155,
+   "pass_id": "f7371fe0eaae46be99fd04b27be0a4a9",
+   "triggered_at": "2026-12-25T22:27:41.709+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 156,
+   "pass_id": "43736e385d2f4290a551094af33385b5",
+   "triggered_at": "2026-12-25T22:27:47.055+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 157,
+   "pass_id": "39cd7d1e55ad4af6ad6df0d6544161e5",
+   "triggered_at": "2026-12-25T22:27:52.765+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 158,
+   "pass_id": "2981e2d7cd1b4f2f91dc030e1cd9c1dd",
+   "triggered_at": "2026-12-25T22:28:03.562+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 159,
+   "pass_id": "3ff7583be4dd45c48062437edb158712",
+   "triggered_at": "2026-12-25T22:28:12.862+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 160,
+   "pass_id": "cddd14cff05b4aaf9bbbecd46f1334ee",
+   "triggered_at": "2026-12-25T22:28:23.736+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 161,
+   "pass_id": "2a24fcfab12249c8b7a6d87aef31a40e",
+   "triggered_at": "2026-12-25T22:28:28.594+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 162,
+   "pass_id": "aeb63f5990e547229f97928fe34530ef",
+   "triggered_at": "2026-12-25T22:28:36.812+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 163,
+   "pass_id": "e851bb6978cb423b9ba20348d6522ecd",
+   "triggered_at": "2026-12-25T22:28:44.701+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 164,
+   "pass_id": "c9aabd2dc17441be9c8a6eebd44a5222",
+   "triggered_at": "2026-12-25T22:28:52.314+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 165,
+   "pass_id": "1c72a92003ac4e8aaf1a017945b8e048",
+   "triggered_at": "2026-12-25T22:28:57.093+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "defect",
+   "model_type": "unknown",
+   "result": "excluded"
+  },
+  {
+   "n": 166,
+   "pass_id": "e89207d56e6b4b58be04b3db79125802",
+   "triggered_at": "2026-12-25T22:29:06.776+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "ok",
+   "model_type": null,
+   "result": "excluded"
+  },
+  {
+   "n": 167,
+   "pass_id": "4c3a1fff40f74daca9d422b4eae50d07",
+   "triggered_at": "2026-12-25T22:29:26.214+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 168,
+   "pass_id": "b76cca6b4f674f76b1e674aeed131c58",
+   "triggered_at": "2026-12-25T22:29:34.006+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 169,
+   "pass_id": "f86d9cabaa6248bfb30d515731bd1ff8",
+   "triggered_at": "2026-12-25T22:29:39.553+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 170,
+   "pass_id": "1e6ba99fa7d44245a4c7d4c92f1b14ef",
+   "triggered_at": "2026-12-25T22:29:43.517+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 171,
+   "pass_id": "f741ff168fee4f5abbd8c640364e6e8a",
+   "triggered_at": "2026-12-25T22:30:01.366+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 172,
+   "pass_id": "0ca257509708454ea868b5245c4c0cf9",
+   "triggered_at": "2026-12-25T22:30:06.544+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 173,
+   "pass_id": "82f6f1ca126f481b8fe80231feb42142",
+   "triggered_at": "2026-12-25T22:30:12.168+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 174,
+   "pass_id": "dd5121d181394961bdc0257b1f8191a7",
+   "triggered_at": "2026-12-25T22:30:17.805+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 175,
+   "pass_id": "0a23476603864cbcb72bcd955681f971",
+   "triggered_at": "2026-12-25T22:30:27.735+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 176,
+   "pass_id": "484a059fd7e14d30bf9f0f34b8e6e7d9",
+   "triggered_at": "2026-12-25T22:30:35.524+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "defect",
+   "model_type": "HS",
+   "result": "excluded"
+  },
+  {
+   "n": 177,
+   "pass_id": "4bf5530d0ab6495e95b887ce27e88abe",
+   "triggered_at": "2026-12-25T22:30:40.750+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 178,
+   "pass_id": "3b2cabe9412642fca16e37ac068918b1",
+   "triggered_at": "2026-12-25T22:30:45.624+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 179,
+   "pass_id": "931cea8a90264345b7c2fadaa7a01c76",
+   "triggered_at": "2026-12-25T22:30:50.253+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 180,
+   "pass_id": "af57df56635948839060f1b1b357d6b0",
+   "triggered_at": "2026-12-25T22:30:54.337+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 181,
+   "pass_id": "cb82c4a79b35458399eb61bc17a7ebd9",
+   "triggered_at": "2026-12-25T22:31:00.934+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 182,
+   "pass_id": "30102c1eafaa4bb5a3d305b94f181240",
+   "triggered_at": "2026-12-25T22:31:07.942+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "defect",
+   "model_type": "unknown",
+   "result": "excluded"
+  },
+  {
+   "n": 183,
+   "pass_id": "a8b0150d88eb481fa43904eecf46a2a3",
+   "triggered_at": "2026-12-25T22:31:31.865+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 184,
+   "pass_id": "45901b04af4146f0baec9396c0bca1df",
+   "triggered_at": "2026-12-25T22:31:39.780+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "ok",
+   "model_type": null,
+   "result": "excluded"
+  },
+  {
+   "n": 185,
+   "pass_id": "691a0281e8ac4f98b4ea7dc58cb3d000",
+   "triggered_at": "2026-12-25T22:31:45.591+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 186,
+   "pass_id": "d365d1465a544e3ba1270ad023413940",
+   "triggered_at": "2026-12-25T22:31:55.111+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "defect",
+   "model_type": "unknown",
+   "result": "excluded"
+  },
+  {
+   "n": 187,
+   "pass_id": "99e1058b312e4aada11a5a9b532ca2ff",
+   "triggered_at": "2026-12-25T22:32:10.680+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 188,
+   "pass_id": "0430db6c01c941e5a1cec9feac5b141c",
+   "triggered_at": "2026-12-25T22:32:18.654+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 189,
+   "pass_id": "4450a644d48d435c8ea759eaf796ff06",
+   "triggered_at": "2026-12-25T22:32:25.880+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 190,
+   "pass_id": "d5863a5e52fd4f2eb9a391f287cc70a9",
+   "triggered_at": "2026-12-25T22:32:31.211+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 191,
+   "pass_id": "91199adae4a74670a0b0133f110bb9f0",
+   "triggered_at": "2026-12-25T22:32:36.138+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 192,
+   "pass_id": "ce48ee364abe4385bb78bea14e2cc4b4",
+   "triggered_at": "2026-12-25T22:32:41.099+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 193,
+   "pass_id": "2e75b923c17649a0a4e0b0aabb9a5cf3",
+   "triggered_at": "2026-12-25T22:32:52.167+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "ok",
+   "model_type": null,
+   "result": "excluded"
+  },
+  {
+   "n": 194,
+   "pass_id": "6393034f9a9e4d98ab11e76ae4fc2a53",
+   "triggered_at": "2026-12-25T22:32:59.453+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 195,
+   "pass_id": "8f1c61cbdb9044549be74631ca80fddc",
+   "triggered_at": "2026-12-25T22:33:05.259+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 196,
+   "pass_id": "0baa265aa19d4ddab8d41767a8967bc9",
+   "triggered_at": "2026-12-25T22:33:10.355+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 197,
+   "pass_id": "21e6df405a894cbb9810e723c00068b6",
+   "triggered_at": "2026-12-25T22:33:15.072+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 198,
+   "pass_id": "89366009e9a541c6b34a38b31799acd0",
+   "triggered_at": "2026-12-25T22:33:20.332+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 199,
+   "pass_id": "63cd4615d8154488988a2c61fa8a4cd2",
+   "triggered_at": "2026-12-25T22:33:24.731+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 200,
+   "pass_id": "7e9fdd571ab54b0ca1b5e6a5226b7142",
+   "triggered_at": "2026-12-25T22:33:29.120+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 201,
+   "pass_id": "1244beff95594dc29ca3cd8723902ea9",
+   "triggered_at": "2026-12-25T22:33:43.467+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "ok",
+   "model_type": null,
+   "result": "excluded"
+  },
+  {
+   "n": 202,
+   "pass_id": "b51d41a6ee4942a78e4efeaa8913f9b8",
+   "triggered_at": "2026-12-25T22:33:46.056+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 203,
+   "pass_id": "9fcddd3ea83f4d4ab539fdbe877d55b6",
+   "triggered_at": "2026-12-25T22:34:25.916+03:00",
+   "label": null,
+   "excluded_by": "Claude",
+   "model": "ok",
+   "model_type": null,
+   "result": "excluded"
+  },
+  {
+   "n": 204,
+   "pass_id": "60230aa987984bca822fa40e1f6eeec3",
+   "triggered_at": "2026-12-25T22:35:30.323+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 205,
+   "pass_id": "29bbc1db728147b394e34c6a2442affc",
+   "triggered_at": "2026-12-25T22:35:35.381+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 206,
+   "pass_id": "c679439357af4b97be91f839c21d84b8",
+   "triggered_at": "2026-12-25T22:35:40.540+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 207,
+   "pass_id": "df959985ba14494b9f106a47a680e1dd",
+   "triggered_at": "2026-12-25T22:35:57.449+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 208,
+   "pass_id": "78b4c2872a7e4fd1827cb77108dadf1f",
+   "triggered_at": "2026-12-25T22:36:02.396+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 209,
+   "pass_id": "4427e6b146574305b0f00f968249046c",
+   "triggered_at": "2026-12-25T22:36:07.013+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 210,
+   "pass_id": "9a1af740cc2240e3944840ef3339eb29",
+   "triggered_at": "2026-12-25T22:36:14.300+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 211,
+   "pass_id": "2672db6f572647f8b9430bd04236a450",
+   "triggered_at": "2026-12-25T22:37:38.336+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 212,
+   "pass_id": "41e09eee61844f0fa5c6b53268a86318",
+   "triggered_at": "2026-12-25T22:37:46.585+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 213,
+   "pass_id": "4eef6eeaa97f4fc6822ae7ca460a9c40",
+   "triggered_at": "2026-12-25T22:38:12.926+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 214,
+   "pass_id": "95da30a837b24e20a1efae1e66984deb",
+   "triggered_at": "2026-12-25T22:38:18.035+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 215,
+   "pass_id": "33a17bfde09a470ca8610f81d08a129d",
+   "triggered_at": "2026-12-25T22:38:23.818+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 216,
+   "pass_id": "5b0c8b6860d74cfa812818913b36ceba",
+   "triggered_at": "2026-12-25T22:38:34.193+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 217,
+   "pass_id": "7d3a6111d37845f1b4ee66984ed4d31e",
+   "triggered_at": "2026-12-25T22:38:39.282+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 218,
+   "pass_id": "0aa9412ca79049e6855f01a3fd79dc71",
+   "triggered_at": "2026-12-25T22:38:43.668+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 219,
+   "pass_id": "4dcbc3f028584dafaded82d83a579135",
+   "triggered_at": "2026-12-25T22:38:47.164+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 220,
+   "pass_id": "f8b801a9667c4d5a919c85d88549a9f7",
+   "triggered_at": "2026-12-25T22:38:51.502+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 221,
+   "pass_id": "240998277f2d417f8bb963c25fcce63d",
+   "triggered_at": "2026-12-25T22:38:57.600+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 222,
+   "pass_id": "d5f771f1a3a9428bbafabf6e6ea97afa",
+   "triggered_at": "2026-12-25T22:39:01.926+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 223,
+   "pass_id": "efef754f43b84b8e9946482f2aa669c9",
+   "triggered_at": "2026-12-25T22:39:06.650+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 224,
+   "pass_id": "9cf01b7861674f87972417179d368a4a",
+   "triggered_at": "2026-12-25T22:39:11.667+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 225,
+   "pass_id": "2fb63874190e48a788ac3ebe51636a7f",
+   "triggered_at": "2026-12-25T22:39:15.914+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 226,
+   "pass_id": "e5d4daaf76504254a37bb72abc036489",
+   "triggered_at": "2026-12-25T22:39:23.219+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 227,
+   "pass_id": "6f51823fbbc849dc9c47a5a4b0c17488",
+   "triggered_at": "2026-12-25T22:39:27.414+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "HS",
+   "result": "TP"
+  },
+  {
+   "n": 228,
+   "pass_id": "cff448e428f942c388bd582b70f5cbea",
+   "triggered_at": "2026-12-25T22:39:31.226+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 229,
+   "pass_id": "0047236a18e54c5da97e11ee2940e4ac",
+   "triggered_at": "2026-12-25T22:39:35.752+03:00",
+   "label": "HS",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "FN"
+  },
+  {
+   "n": 230,
+   "pass_id": "cdc758ab6f164d84a2e898b1029c52d1",
+   "triggered_at": "2026-12-25T22:39:45.868+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 231,
+   "pass_id": "1b255807c66f4baaaa590374d8c140ec",
+   "triggered_at": "2026-12-25T22:40:13.224+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 232,
+   "pass_id": "63cc3d1f996841279fe69311db0fd9c4",
+   "triggered_at": "2026-12-25T22:40:18.897+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 233,
+   "pass_id": "867880d1b3a24449a3fe1c64232d1243",
+   "triggered_at": "2026-12-25T22:40:29.012+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 234,
+   "pass_id": "bc2185669e2d491492565d3616d076a1",
+   "triggered_at": "2026-12-25T22:40:38.357+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 235,
+   "pass_id": "9f4b665fd2f14d37a9e01ce72415625a",
+   "triggered_at": "2026-12-25T22:40:45.172+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 236,
+   "pass_id": "6ab1708fa54043b9a9a3e88dea288279",
+   "triggered_at": "2026-12-25T22:40:52.811+03:00",
+   "label": "AK",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "AK",
+   "result": "TP"
+  },
+  {
+   "n": 237,
+   "pass_id": "9d4b7a7ca55f4545b3358299ef5eea67",
+   "triggered_at": "2026-12-25T22:40:58.851+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 238,
+   "pass_id": "9538e873dcf846ce8776e1417effb58b",
+   "triggered_at": "2026-12-25T22:41:02.880+03:00",
+   "label": "ZW",
+   "excluded_by": null,
+   "model": "defect",
+   "model_type": "ZW",
+   "result": "TP"
+  },
+  {
+   "n": 239,
+   "pass_id": "f45449c2f0d540bba41088d66542c9af",
+   "triggered_at": "2026-12-25T22:41:06.356+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 240,
+   "pass_id": "9a62a84947e24c08bf9927f644cc2ba9",
+   "triggered_at": "2026-12-25T22:41:11.550+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 241,
+   "pass_id": "e4b0624f6d9e43579b82806a591558a1",
+   "triggered_at": "2026-12-25T22:41:16.754+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 242,
+   "pass_id": "f12cfdff05724467892153b59658d12b",
+   "triggered_at": "2026-12-25T22:41:20.362+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  },
+  {
+   "n": 243,
+   "pass_id": "48dc550c12764cec86270917edbacfb5",
+   "triggered_at": "2026-12-25T22:41:24.765+03:00",
+   "label": "ok",
+   "excluded_by": null,
+   "model": "ok",
+   "model_type": null,
+   "result": "TN"
+  }
+ ]
+}

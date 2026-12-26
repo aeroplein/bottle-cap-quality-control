@@ -7,3 +7,4 @@ pyserial==3.5
 starlette==1.6.0
 opencv-python==5.0.0.93
 
+matplotlib==3.11.1

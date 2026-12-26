@@ -13,6 +13,7 @@ from uuid import uuid4
 import streamlit as st
 
 from inspection import (
+    DEFECT_LABELS, NO_DEFECT,
     LIVE_CAMERA_PAUSE, LIVE_CAMERA_STATE, LIVE_LAST_DECISION, LIVE_MODEL_STATE, LIVE_PREVIEW, LIVE_PREVIEW_PORT,
     LIVE_RESTART_REQUEST, LIVE_STATUS, PROJECT,
     InspectionBatch, InspectionService,
@@ -27,8 +28,8 @@ STATUS = {
     "camera_paused": ("CAMERA OFF", "wait", "◷"),
     "no_cap": ("NO CAP DETECTED", "warn", "!"),
     "processing": ("ANALYZING", "wait", "◷"),
-    "ok": ("INTACT", "ok", "✓"),
-    "defect": ("DEFECTIVE", "defect", "!"),
+    "ok": ("PASS", "ok", "✓"),
+    "defect": ("FAIL", "defect", "!"),
     "image_error": ("IMAGE UNAVAILABLE", "warn", "!"),
     "model_error": ("ANALYSIS ERROR", "warn", "!"),
     "no_threshold": ("MISSING THRESHOLD", "warn", "!"),
@@ -45,11 +46,13 @@ def inspection_service():
 
 
 def defect_type(row):
+    if row["status"] == "ok":
+        return NO_DEFECT
     if row["status"] != "defect":
         return "—"
     code = row.get("defect_type")
     if code:
-        return "Unknown type" if code == "unknown" else code
+        return "Unknown type" if code == "unknown" else DEFECT_LABELS.get(code, code)
     return "Classifying…" if row.get("detail_pending") else "Type unavailable"
 
 
@@ -88,7 +91,7 @@ def image_card(title, data, empty_title, description, footer, detail, is_error=F
 
 def decision_card(row, live=False):
     title, tone, icon = STATUS[row["status"]]
-    type_markup = ""
+    type_markup = f'<div class="qc-type"><strong>{NO_DEFECT}</strong></div>' if row["status"] == "ok" else ""
     if row["status"] == "defect" and not live:
         type_markup = f'<div class="qc-type">Predicted defect type <strong>{escape(defect_type(row))}</strong></div>'
     score = f"{row['score']:.5f}" if "score" in row else "—"
@@ -96,7 +99,7 @@ def decision_card(row, live=False):
     metric_value = f"{row['threshold']:.5f}" if live and "threshold" in row else elapsed(row)
     return f"""
     <article class="qc-decision qc-{tone}" aria-label="Latest decision">
-      <header><span>LATEST DECISION</span><code>{time_label(row)}</code></header>
+      <header><span>INSPECTION RESULT</span><code>{time_label(row)}</code></header>
       <div class="qc-verdict"><h2><span aria-hidden="true">{icon}</span> {title}</h2><code>{identifier(row)}</code></div>
       {type_markup}
       <div class="qc-decision-metrics">
@@ -128,8 +131,8 @@ def summary(records):
     ok = sum(row["status"] == "ok" for row in records)
     defect = sum(row["status"] == "defect" for row in records)
     metrics = (
-        ("Total inspections", total, "neutral"), ("Intact", ok, "ok"),
-        ("Defective", defect, "defect"), ("Errors", total - ok - defect, "warn"),
+        ("Total inspections", total, "neutral"), ("PASS", ok, "ok"),
+        ("FAIL", defect, "defect"), ("Errors", total - ok - defect, "warn"),
     )
     tiles = "".join(f'<div><small>{label}</small><code class="qc-text-{tone}">{value}</code></div>'
                     for label, value, tone in metrics)
@@ -143,7 +146,7 @@ def export_csv(batch_id, records):
     for row in records:
         writer.writerow((
             batch_id, identifier(row), row["time"].isoformat(timespec="seconds"),
-            STATUS[row["status"]][0], row.get("defect_type", ""), row.get("score", ""),
+            STATUS[row["status"]][0], NO_DEFECT if row["status"] == "ok" else DEFECT_LABELS.get(row.get("defect_type"), row.get("defect_type", "")), row.get("score", ""),
             "", "Disconnected", round(row["elapsed_ms"], 1) if "elapsed_ms" in row else "",
         ))
     return buffer.getvalue().encode("utf-8-sig")
@@ -194,7 +197,7 @@ def dashboard(batch, records, images):
                     st.caption(f"Defect type threshold {row['type_threshold']:.4f} · Scores below this threshold are labeled unknown.")
                 if row.get("detail_ms") is not None:
                     st.caption(f"Defect classification {row['detail_ms']:.1f} ms. Class scores are uncalibrated.")
-                st.table([{"Defect code": key, "Classifier score": round(value, 4)}
+                st.table([{"Defect type": DEFECT_LABELS.get(key, key), "Classifier score": round(value, 4)}
                           for key, value in sorted(row["class_scores"].items(), key=lambda pair: -pair[1])])
 
 

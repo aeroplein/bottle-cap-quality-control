@@ -1,0 +1,245 @@
+{
+ "note": "Defect types of recorded defective ramp frames. Proposed by eye (Claude), checked by Pelin on 2026-12-26; frames with excluded_by are not counted. predicted = local type model of the station, replayed offline.",
+ "frames": [
+  {
+   "n": 3,
+   "pass_id": "0829af366d114987836cb814ac8255af",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": false,
+   "excluded_by": null
+  },
+  {
+   "n": 4,
+   "pass_id": "001689b3516741a092cd54ee163bc612",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": false,
+   "excluded_by": null
+  },
+  {
+   "n": 15,
+   "pass_id": "b0f3a5432c2349c18592140dc71c322d",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": false,
+   "excluded_by": null
+  },
+  {
+   "n": 16,
+   "pass_id": "ba89639674884acabf3a69e3da748347",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": false,
+   "excluded_by": null
+  },
+  {
+   "n": 17,
+   "pass_id": "210c1399733841418f7e4a37f0fa1e1a",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": false,
+   "excluded_by": "Pelin"
+  },
+  {
+   "n": 26,
+   "pass_id": "d04a3f7c6daf41bbbfb4367b089b8f26",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": false,
+   "excluded_by": null
+  },
+  {
+   "n": 27,
+   "pass_id": "d038b69baca240b8b95467787592347c",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": false,
+   "excluded_by": null
+  },
+  {
+   "n": 28,
+   "pass_id": "c60e0b829b9f4a2b8fa4c21a138bab69",
+   "type": "AK",
+   "predicted": "AK",
+   "in_detection_training": false,
+   "excluded_by": null
+  },
+  {
+   "n": 29,
+   "pass_id": "96de504810d94bce966a361678fa5dae",
+   "type": "HS",
+   "predicted": "HS",
+   "in_detection_training": false,
+   "excluded_by": null
+  },
+  {
+   "n": 32,
+   "pass_id": "110e85b88197451ba6436e334a6dae55",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": false,
+   "excluded_by": null
+  },
+  {
+   "n": 33,
+   "pass_id": "ad961d864d974d04ac4a9fcc1b082273",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": false,
+   "excluded_by": null
+  },
+  {
+   "n": 35,
+   "pass_id": "95a438cd96e14cedb72ef60f6d313d22",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 36,
+   "pass_id": "fcf06fd6129d454c9632120d232e0e80",
+   "type": "AK",
+   "predicted": "AK",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 37,
+   "pass_id": "48568c5c67b64db38d9408fa21bad404",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 38,
+   "pass_id": "a6501fcd2c0e4a94bd9ea0f9db826ab6",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": "Pelin"
+  },
+  {
+   "n": 39,
+   "pass_id": "bbd358180e6d4333bdb2e3c64f51dd53",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 40,
+   "pass_id": "e457d75d4f4a4930a613e5292eee5514",
+   "type": "AK",
+   "predicted": "AK",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 41,
+   "pass_id": "ef7d8288de34410eb522a9bb22728d26",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 42,
+   "pass_id": "aaf289311af2424b8eff68b5f81081fb",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 43,
+   "pass_id": "98be5cc631254ff5b118c2eb615fd8a8",
+   "type": "AK",
+   "predicted": "AK",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 44,
+   "pass_id": "4f708194e722495c811e0f6ffa864813",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": "Pelin"
+  },
+  {
+   "n": 45,
+   "pass_id": "412088a94f664c979eee7420bc763089",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 46,
+   "pass_id": "06db75e5057a4519bf1288bdf677acda",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 47,
+   "pass_id": "c3d07b8498fa4ba5943f7542d47d0a03",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 48,
+   "pass_id": "2b2d444f537946798b3c2f5ef0219f0b",
+   "type": "AK",
+   "predicted": "AK",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 49,
+   "pass_id": "cedda2f0a2014074b54ae81454737add",
+   "type": "AK",
+   "predicted": "AK",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 50,
+   "pass_id": "87ca0743ce9f4d3881e61cccfe40a2f7",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 51,
+   "pass_id": "865a0b08c0fb4c3bbe3b8fc87e62e848",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 52,
+   "pass_id": "32f73f05110a443ca4982fe20a20749a",
+   "type": "AK",
+   "predicted": "AK",
+   "in_detection_training": true,
+   "excluded_by": null
+  },
+  {
+   "n": 53,
+   "pass_id": "a38ab8ac507b4f6ba38ff1c92ee557db",
+   "type": "ZW",
+   "predicted": "ZW",
+   "in_detection_training": false,
+   "excluded_by": "Pelin"
+  }
+ ]
+}

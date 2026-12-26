@@ -52,7 +52,7 @@ class CapInspection {
             var proc = new ProcessStartInfo(exe,
                 "-X utf8 panel_server.py run \"" + Path.Combine(dir,"operator_panel.py") +
                 "\" --server.address 127.0.0.1 --server.port " + port +
-                " --server.headless true --browser.gatherUsageStats false --server.fileWatcherType none --theme.base light --theme.primaryColor #066b63");
+                " --server.headless true --browser.gatherUsageStats false --server.fileWatcherType none --runner.postScriptGC false --theme.base light --theme.primaryColor #066b63");
             proc.WorkingDirectory=root;
             proc.UseShellExecute=false;
             proc.CreateNoWindow=true;

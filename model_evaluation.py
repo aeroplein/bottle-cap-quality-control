@@ -6,7 +6,7 @@ from io import BytesIO, StringIO
 
 import streamlit as st
 
-from inspection import PROJECT
+from inspection import PROJECT, DEFECT_LABELS
 
 BINARY_SCORES = (
     ("F1", "f1"), ("Precision", "precision"), ("Recall", "recall"),
@@ -48,8 +48,9 @@ def confusion_plot(labels, matrix):
                     facecolor="#1c1d20")
     axes = figure.subplots()
     axes.imshow(percentages, cmap=colors, vmin=0, vmax=1, interpolation="nearest")
-    axes.set_xticks(range(len(labels)), labels=labels)
-    axes.set_yticks(range(len(labels)), labels=labels)
+    ticks = [label.replace(" ", "\n") for label in labels]
+    axes.set_xticks(range(len(labels)), labels=ticks)
+    axes.set_yticks(range(len(labels)), labels=ticks)
     axes.set_xlabel("Predicted class", color="#f4f1ea")
     axes.set_ylabel("Actual class", color="#f4f1ea")
     axes.tick_params(length=0, labelcolor="#f4f1ea")
@@ -161,8 +162,9 @@ def show_type_evaluation(config):
             raise ValueError("Incomplete evaluation")
         report = manifest["metrics"]["test"]
         labels = report["classes"]
+        names = [DEFECT_LABELS.get(label, label) for label in labels]
         per_class = [{
-            "Defect type": label, "Image": int(report["per_class"][label]["support"]),
+            "Defect type": DEFECT_LABELS.get(label, label), "Image": int(report["per_class"][label]["support"]),
             "Precision": f"{report['per_class'][label]['precision']:.4f}",
             "Recall": f"{report['per_class'][label]['recall']:.4f}",
             "F1": f"{report['per_class'][label]['f1-score']:.4f}",
@@ -171,20 +173,20 @@ def show_type_evaluation(config):
     except (OSError, KeyError, ValueError, TypeError):
         st.info("No readable test record for this defect classifier.")
         return []
-    st.caption(f"{report['images']} labeled defective images · {', '.join(labels)}")
+    st.caption(f"{report['images']} labeled defective images · {', '.join(names)}")
     score_cards(scores)
     st.table(per_class)
-    show_confusion(labels, report["confusion_matrix"])
+    show_confusion(names, report["confusion_matrix"])
     st.caption("Macro F1 gives each class equal weight. "
                "This test evaluates the classifier separately on labeled defective images.")
     if config.get("defect_type_min_scores", {}).get(backend) is not None:
         st.caption("This evaluation predates the low-confidence unknown class rule.")
     st.caption(f"Source · {project_path(report_path)}")
-    class_values = [(label, key, report["per_class"][label][key])
-                    for label in labels for key in ("precision", "recall", "f1-score", "support")]
+    class_values = [(name, key, report["per_class"][label][key])
+                    for label, name in zip(labels, names) for key in ("precision", "recall", "f1-score", "support")]
     return evaluation_rows("defect_classification", model, report_path,
                            [(key, report[key]) for key in ("macro_f1", "accuracy", "images")],
-                           labels, report["confusion_matrix"], per_class=class_values)
+                           names, report["confusion_matrix"], per_class=class_values)
 
 
 def show_evaluation(service):

@@ -138,6 +138,9 @@ class StationTest(unittest.TestCase):
         self.assertNotIn('image',rows[0])
         self.assertTrue((s.log.root/rows[1]['image']).exists())
         self.assertIn(b'K001',export(rows))
+        named=export([dict(decision='defect',defect_type=k) for k in ('AK','HS','ZW','unknown')]+[dict(decision='ok')]).decode('utf-8-sig').splitlines()
+        self.assertEqual(named[1:],['defect,Surface Pit (AK)','defect,Scratch (HS)','defect,Surface Contamination (ZW)',
+                                    'defect,unknown','ok,No Defect'])
         s.state='idle'
         s.arm('K001','defect','Ezik')
         self.assertEqual(s.pending['repeat'],2)
@@ -208,6 +211,41 @@ class StationTest(unittest.TestCase):
         self.assertEqual(self.s.last['defect_type'], 'AK')
         self.assertEqual(self.s.log.rows()[0]['defect_type'], 'AK')
         self.assertEqual([call.args for call in self.link.write.call_args_list], [(b'0',), (b'0',)])
+
+    def test_model_with_its_own_type_skips_the_separate_type_model(self):
+        self.s.engine.defect_type.return_value = 'AK'
+        with patch('defect_types.load_type_classifier') as load:
+            row = self.s.classify_type(sharp_frame())
+        self.assertEqual((row['defect_type_status'], row['defect_type']), ('predicted', 'AK'))
+        load.assert_not_called()
+
+    def test_type_failure_does_not_stop_the_station(self):
+        self.s.engine.defect_type.side_effect = FileNotFoundError('head')
+        with self.assertLogs('station', 'ERROR'):
+            self.assertEqual(self.s.classify_type(sharp_frame()), dict(defect_type_status='unavailable'))
+
+    def test_weak_rim_is_skipped_unless_the_cap_is_pale(self):
+        def frame(colour):
+            image = Image.new('RGB', (100, 100))
+            ImageDraw.Draw(image).ellipse((6, 6, 94, 94), fill=colour)
+            return image
+
+        s = self.s
+        s.experiment, s.pending = False, None
+        s.accept_release_delay_ms = 0
+        s.engine.predict.return_value = dict(decision='ok')
+        box = (0, 0, 100, 100)
+        hand, cap, pale = frame((150, 60, 30)), frame((0, 120, 160)), frame('white')
+        for image, rim, used in ((hand, .43, False), (cap, .55, True), (pale, .39, True)):
+            s.seconds = .2
+            s.feed.frame_after.return_value = image
+            with patch('station.rounded_region', return_value=(box, rim, False)), \
+                    patch.object(s, 'wait_action', return_value='cancel'):
+                s.inspect(self.link)
+            row = s.log.rows()[-1]
+            self.assertEqual(row['state'], 'sent' if used else 'timeout')
+            self.assertEqual('weak_rim_frames' in row, not used)
+            s.stop.clear()
 
     def test_disconnect_during_accept_delay_cancels_release(self):
         s = self.s

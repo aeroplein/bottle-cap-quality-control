@@ -52,7 +52,7 @@ class UnknownTypeScenarios(unittest.TestCase):
         return batch.snapshot()[0][0]
 
     def test_unknown_and_accepted_predictions_are_shown_with_scores(self):
-        for threshold, label in ((0.9, "Unknown type"), (0.8, "HS")):
+        for threshold, label in ((0.9, "Unknown type"), (0.8, "Scratch (HS)")):
             with self.subTest(threshold=threshold):
                 classifier = Mock()
                 classifier.predict.return_value = apply_type_threshold(
@@ -64,7 +64,7 @@ class UnknownTypeScenarios(unittest.TestCase):
                     self.assertTrue(any(f"Defect type threshold {threshold:.4f}" in call.args[0]
                                         for call in ui.caption.call_args_list))
                     self.assertEqual(ui.table.call_args.args[0][0],
-                                     {"Defect code": "HS", "Classifier score": 0.8})
+                                     {"Defect type": "Scratch (HS)", "Classifier score": 0.8})
 
     def test_normal_images_do_not_load_type_model(self):
         classifier = Mock()

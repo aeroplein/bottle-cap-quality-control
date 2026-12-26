@@ -45,6 +45,8 @@ h3 {letter-spacing:-.025em}
 .verdict.ok {border-color:#9ed5be}
 .verdict.defect {border-color:#edb4a4}
 .verdict small {font-size:11px;letter-spacing:.09em}
+.verdict {container-type:inline-size}
+.verdict-type {display:block;font-size:min(24px,13cqi);letter-spacing:0;overflow-wrap:anywhere}
 .empty {aspect-ratio: 1.58}
 [data-testid="stColumn"]:has(.empty) + [data-testid="stColumn"],
 [data-testid="stColumn"]:has(.camera) + [data-testid="stColumn"] {

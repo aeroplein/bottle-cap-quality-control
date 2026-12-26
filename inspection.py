@@ -14,6 +14,10 @@ from time import perf_counter
 from PIL import Image
 
 PROJECT = Path(__file__).resolve().parent
+# Names shown to people. Models and stored records keep the Real-IAD codes.
+# QS (missing part) is left out: it had too few samples to train the classifier.
+DEFECT_LABELS = {'AK': 'Surface Pit (AK)', 'HS': 'Scratch (HS)', 'ZW': 'Surface Contamination (ZW)'}
+NO_DEFECT = 'No Defect'
 CONFIG = PROJECT / "config.json"
 LIVE_STATUS = PROJECT / "outputs" / "live_status.json"
 LIVE_LAST_DECISION = LIVE_STATUS.with_name("live_last_decision.json")

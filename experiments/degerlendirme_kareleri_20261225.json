@@ -1,0 +1,345 @@
+{
+ "note": "Ramp frames not used in training. Labels proposed by eye (Claude), checked by Pelin on 2026-12-26; frames with excluded_by are not counted. Six other frames were left out earlier: a hand covered or replaced the cap (5) or its condition was unclear (1).",
+ "frames": [
+  {
+   "pass_id": "0b9f82e85c1846a193c29f3033f73119",
+   "time": "17:19:34",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 1,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "65575a568e2e4e4e96952563652bfd4d",
+   "time": "17:19:51",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 2,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "0829af366d114987836cb814ac8255af",
+   "time": "17:19:59",
+   "defective": 1,
+   "first_resnet18": "defect",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 3,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "001689b3516741a092cd54ee163bc612",
+   "time": "17:20:10",
+   "defective": 1,
+   "first_resnet18": "defect",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 4,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "0d45b31595c4415ca07b3fb45899a32f",
+   "time": "17:21:18",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 5,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "1c6a50741668429b81b9dfed4bc8cc28",
+   "time": "17:24:07",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 6,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "308483035f3a4f4cbc0c2262922cd6a2",
+   "time": "17:24:26",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 7,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "87d8e0d6f4034601b96604de82bb602a",
+   "time": "17:24:36",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 8,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "78e4f7d39fe84ac381c6c25953dfc4ae",
+   "time": "17:24:47",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 9,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "1a5e78b6df224baca0529fc81fd5b370",
+   "time": "17:24:58",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 10,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "8d66e487e0f5427a97d370307c995a60",
+   "time": "17:25:24",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 11,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "1f27affa35bb478dbfe7c3d314f1ac93",
+   "time": "17:25:40",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 12,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "7452b116c26e44bd8c0a907bc3366e8b",
+   "time": "17:25:50",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 13,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "ca9172b15e2849b5866e513d49557066",
+   "time": "17:25:58",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 14,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "b0f3a5432c2349c18592140dc71c322d",
+   "time": "17:26:38",
+   "defective": 1,
+   "first_resnet18": "defect",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 15,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "ba89639674884acabf3a69e3da748347",
+   "time": "17:26:53",
+   "defective": 1,
+   "first_resnet18": "defect",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 16,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "210c1399733841418f7e4a37f0fa1e1a",
+   "time": "17:27:00",
+   "defective": 1,
+   "first_resnet18": "defect",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 17,
+   "excluded_by": "Pelin"
+  },
+  {
+   "pass_id": "c57937e6f0544504979b8ccb2898f881",
+   "time": "17:27:10",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 18,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "69a70e6113684d369b6f12f3688ca3ec",
+   "time": "17:27:18",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 19,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "65c3297cab00458ea77b9201bca474d8",
+   "time": "17:27:21",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 20,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "5e098d866d86496a95463fc42dbb9566",
+   "time": "17:27:31",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 21,
+   "excluded_by": "Pelin"
+  },
+  {
+   "pass_id": "45d6997823714f2192f92849c4fdb314",
+   "time": "17:27:34",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 22,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "cc657f0096504282b2130af565c249f3",
+   "time": "17:28:55",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 23,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "99b3cd7bdd7642f1b7dfbaa36c653c29",
+   "time": "17:29:15",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 24,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "e8c720491aa641608a4b52f7a6584b48",
+   "time": "17:29:35",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 25,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "d04a3f7c6daf41bbbfb4367b089b8f26",
+   "time": "20:13:37",
+   "defective": 1,
+   "first_resnet18": "defect",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 26,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "d038b69baca240b8b95467787592347c",
+   "time": "20:14:12",
+   "defective": 1,
+   "first_resnet18": "defect",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 27,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "c60e0b829b9f4a2b8fa4c21a138bab69",
+   "time": "20:14:39",
+   "defective": 1,
+   "first_resnet18": "defect",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 28,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "96de504810d94bce966a361678fa5dae",
+   "time": "20:16:28",
+   "defective": 1,
+   "first_resnet18": "ok",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 29,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "f00abbcd00544dcbb97ac13364aea508",
+   "time": "21:04:36",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 30,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "4b508949254a44788b22eabe0e3c916b",
+   "time": "21:05:13",
+   "defective": 0,
+   "first_resnet18": "defect",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 31,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "110e85b88197451ba6436e334a6dae55",
+   "time": "21:06:08",
+   "defective": 1,
+   "first_resnet18": "defect",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 32,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "ad961d864d974d04ac4a9fcc1b082273",
+   "time": "21:06:27",
+   "defective": 1,
+   "first_resnet18": "defect",
+   "updated_model": "defect",
+   "live_model": "ResNet18",
+   "n": 33,
+   "excluded_by": null
+  },
+  {
+   "pass_id": "8e568e5f3c6147618c9881a6a6f70751",
+   "time": "21:06:37",
+   "defective": 0,
+   "first_resnet18": "ok",
+   "updated_model": "ok",
+   "live_model": "ResNet18",
+   "n": 34,
+   "excluded_by": null
+  }
+ ]
+}
